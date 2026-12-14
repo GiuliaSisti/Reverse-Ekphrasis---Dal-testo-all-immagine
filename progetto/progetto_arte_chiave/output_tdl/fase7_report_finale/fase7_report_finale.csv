@@ -1,0 +1,8 @@
+﻿sezione,indicatore,valore,nota
+Fase 4B — Audit iconografico,Casi completati (stato OK),17/20,Fedeltà media: 3.35 / 5.0
+Fase 5 — Metriche vs Audit,Regime: Convergenza,10,Confronto tra scarto quantitativo normalizzato e fedeltà audit
+Fase 5 — Metriche vs Audit,Regime: Occhio > Numero,5,Confronto tra scarto quantitativo normalizzato e fedeltà audit
+Fase 5 — Metriche vs Audit,Regime: Numero > Occhio,2,Confronto tra scarto quantitativo normalizzato e fedeltà audit
+Fase 6 — Macro-dinamiche,Tenuta nominale vs. perdita sto…,100.0% (17/17),Incidenza della dinamica di 'tradimento' sui casi OK
+Fase 6 — Macro-dinamiche,Normalizzazione e allucinazione,52.9% (9/17),Incidenza della dinamica di 'tradimento' sui casi OK
+Fase 6 — Macro-dinamiche,Inversioni spaziali e posturali,70.6% (12/17),Incidenza della dinamica di 'tradimento' sui casi OK

@@ -1,0 +1,5 @@
+cluster,luminosita_orig,luminosita_gen,delta_luminosita,contrasto_orig,contrasto_gen,delta_contrasto,saturazione_orig,saturazione_gen,delta_saturazione,sobel_edge_orig,sobel_edge_gen,delta_sobel_edge,delta_rgb,n_opere
+0,94.03,97.96,6.59,56.23,53.16,1.09,33.99,30.75,-4.39,57.79,47.78,-10.66,37.88,25
+1,99.58,89.04,-4.75,47.85,42.6,-2.56,38.03,38.36,-0.77,61.72,49.05,-8.54,38.85,40
+2,115.12,117.03,4.66,46.77,47.21,2.06,31.38,34.29,3.51,62.46,60.32,-0.69,36.02,28
+3,90.36,67.67,-5.38,47.53,42.56,-5.36,52.0,48.6,-8.46,66.08,57.85,-0.5,30.96,7

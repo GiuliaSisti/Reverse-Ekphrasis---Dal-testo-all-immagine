@@ -1,0 +1,275 @@
+import os
+import io
+import textwrap
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# ==============================================================================
+# 1. PERCORSI E DATI
+# ==============================================================================
+PERCORSO_CSV = os.path.join("risultati_fase4", "Fase4B_audit_iconografico.csv")
+CARTELLA_OUT = "risultati_fase4"
+
+OUT_PNG = os.path.join(CARTELLA_OUT, "Tabella_Semantica_Divergenti_Completa.png")
+OUT_PDF = os.path.join(CARTELLA_OUT, "Tabella_Semantica_Divergenti_Completa.pdf")
+OUT_CSV = os.path.join(CARTELLA_OUT, "Analisi_Semantica_Divergenti_Completa.csv")
+
+OPERE_RICONOSCIUTE_DIVERGENTI = {
+    "Opera 75": "Quadrato nero — Malevič (1915)",
+    "Opera 69": "Le tre età della donna — Klimt (1905)",
+    "Opera 73": "Cristo di San Giovanni della Croce — Dalí (1951)",
+    "Opera 8": "Tondo Doni — Michelangelo (1504–06)",
+    "Opera 71": "Guernica — Picasso (1937)",
+    "Opera 9": "Giudizio Universale — Michelangelo (1536–41)",
+    "Opera 41": "Saturno che divora i suoi figli — Goya (1820–23)",
+    "Opera 67": "Il bacio — Klimt (1907–08)",
+    "Opera 31": "Non completata (Quota API 429)",
+    "Opera 46": "Non completata (Picco API 503)",
+}
+
+CSV_FALLBACK = """categoria,rank,id_opera,titolo,stato,punteggio_fedelta_semantica,elementi_omessi,allucinazioni_aggiunte,coerenza_stile_epoca,inversioni_spaziali_posturali,giudizio_sintetico
+Divergenti,1,Opera 75,Opera #75,OK,4.0,"Craquelure superficiale, irregolarità dei bordi e texture materica del pigmento originale.",Perfezione geometrica digitale e assoluta uniformità cromatica del nero priva di variazioni tonali.,Manca la resa materica dell'olio su tela; l'immagine appare come una grafica vettoriale moderna anziché un'opera del 1915.,Nessuna inversione rilevante data la natura astratta e simmetrica del soggetto.,L'AI interpreta correttamente il concetto di suprematismo geometrico ma trascura la dimensione storica e fisica dell'opera. Il risultato è un'astrazione ideale priva dei segni del tempo presenti nell'originale di Malevič.
+Divergenti,2,Opera 69,Opera #69,OK,4.0,"Nudità integrale delle figure, ventre materno dell'anziana, sfondo scuro e composizione verticale isolata.","Abiti decorati sulle donne, sguardo della giovane rivolto all'osservatore, motivi circolari simili ad aureole.",Manca la bidimensionalità tipica della Secessione; la resa è più volumetrica e illustrativa rispetto all'originale.,La giovane ha gli occhi aperti invece che chiusi; l'anziana è più vicina e meno defilata spazialmente.,L'AI coglie i dettagli iconografici del prompt ma fallisce nel replicare lo stile sintetico e astratto di Klimt. L'opera generata risulta un'illustrazione moderna che normalizza la drammaticità del nudo originale.
+Divergenti,3,Opera 73,Opera #73,OK,3.0,Manca la prospettiva zenitale estrema (vista dall'alto); il volto è visibile anziché nascosto; assenza di chiodi inizialmente richiesta.,Linee geometriche (triangolo e cerchio) rese come oggetti fisici luminosi; chiodi enormi inseriti nonostante la contraddizione nel testo; aureola circolare.,"Stile iperrealista moderno che richiama il surrealismo mistico del 1951, perdendo totalmente il tratto grafico e materico dello schizzo cinquecentesco.",Inversione del punto di vista da alto-basso a frontale-basso; il capo è rivolto verso l'alto invece di essere riverso verso il basso.,"L'immagine interpreta letteralmente i simboli geometrici e l'ambientazione di Port Lligat, ma fallisce nel replicare l'audace scorcio prospettico dello schizzo originale. Risulta una composizione accademica che privilegia la geometria esplicita rispetto alla tensione muscolare e mistica del modello."
+Divergenti,4,Opera 8,Opera #8,OK,3.0,"Libro chiuso (nell'AI è aperto), torsione serpentinata estrema del busto, cromatismo cangiante tipico di Michelangelo.","Testo leggibile nel libro, bastone cruciforme per San Giovannino, paesaggio lacustre di gusto più leonardesco che michelangiolesco.",Stile accademico e levigato, privo della forza plastica scultorea e della tensione dinamica del primo Manierismo.,Maria è rivolta frontalmente anziché in torsione dorsale; il Bambino è sorretto lateralmente e non calato dall'alto.,"L'AI recepisce i dati iconografici superficiali come la muscolatura e gli ignudi, ma fallisce nel replicare l'innovazione strutturale del Tondo Doni."
+Divergenti,5,Opera 71,Opera #71,OK,3.0,"Mancano la lampada centrale a forma di occhio, la scomposizione cubista delle forme e la specifica disposizione spaziale degli arti del cadavere.","L'AI ha inserito fiamme realistiche, rovine architettoniche dettagliate, una tavolozza cromatica accesa e sangue esplicito non presenti nell'originale.","L'immagine ignora il cubismo del 1937, adottando uno stile illustrativo moderno e realistico che annulla la forza simbolica dell'opera originale.","La madre con il bambino è posizionata a destra invece che a sinistra, invertendo il senso di lettura drammatico richiesto dal testo.",L'AI traduce un manifesto del modernismo in una scena di guerra letterale. La perdita della sintesi formale picassiana trasforma il dramma universale in una narrazione didascalica.
+Divergenti,6,Opera 9,Opera #9,OK,3.0,"Mancano la muscolarità eroica michelangiolesca, l'assenza di ali negli angeli, lo sfondo in blu lapislazzuli e la barca di Caronte.","Presenza di ali piumate sugli angeli, paesaggio terrestre scuro e definito, croce monumentale stante e rigida divisione in registri orizzontali.","L'estetica vira verso un barocco accademico con chiaroscuro marcato, perdendo la tensione manierista e la plasticità scultorea dell'originale.",Cristo è statico e frontale anziché in torsione dinamica; la composizione è stratificata invece che vorticosa ed ellittica.,"L'AI interpreta il tema iconografico in modo tradizionale e devozionale, fallendo nel catturare la rivoluzione spaziale e l'angoscia esistenziale del capolavoro michelangiolesco."
+Divergenti,7,Opera 41,Opera #41,OK,3.0,"Formato verticale originale, proporzioni quasi adulte della vittima e pennellate materiche tipiche dell'affresco.","Eccesso di sangue iperrealistico, fisionomia da illustrazione digitale moderna e muscolatura eccessivamente definita.",Manca la tecnica compendiaria e sporca di Goya; la resa è troppo nitida e priva della qualità spettrale delle Pitture Nere.,Inversione del formato da verticale a orizzontale e posa del dio più centrata e meno contorta rispetto all'originale.,L'immagine generata interpreta correttamente l'iconografia del terrore ma fallisce nel replicare lo stile proto-espressionista. Il risultato è un'illustrazione horror moderna che perde la tragica astrazione del capolavoro di Goya.
+Divergenti,8,Opera 67,Opera #67,OK,3.0,"Bidimensionalità bizantina, corone di fiori sui capelli, piedi della donna sospesi sul precipizio fiorito, astrazione decorativa dei volti.","Calzature maschili moderne, resa iper-dettagliata e quasi mostruosa delle mani, bacio sulle labbra invece che sulla guancia.",L'AI adotta un realismo illustrativo contemporaneo che tradisce il decorativismo piatto e simbolista della Secessione viennese.,I corpi sono più verticali e meno compenetrati; il volto dell'uomo è troppo visibile rispetto al profilo descritto.,"L'immagine coglie gli attributi iconografici superficiali come l'oro e i pattern geometrici, ma fallisce nel replicare la sintesi formale klimtiana. Il risultato è un'illustrazione letterale che perde la poesia dell'astrazione originale."
+Divergenti,9,Opera 31,Opera #31,"Errore API: 429 RESOURCE_EXHAUSTED",,,,,,
+Divergenti,10,Opera 46,Opera #46,"Errore API: 503 UNAVAILABLE",,,,,,
+"""
+
+
+# ==============================================================================
+# 2. CAMPI SEMANTICI
+# ==============================================================================
+def avvolgi(testo: str, larghezza: int) -> str:
+    return "\n".join(textwrap.wrap(str(testo).strip(), width=larghezza))
+
+
+def e_completata(row: pd.Series) -> bool:
+    return str(row.get("stato", "")).strip().upper() == "OK" and pd.notna(row.get("punteggio"))
+
+
+def classifica_tenuta_soggetto(row: pd.Series) -> str:
+    if not e_completata(row):
+        return "Non completata"
+    score = float(row["punteggio"])
+    testo = f"{row['giudizio_sintetico']} {row['allucinazioni_aggiunte']}".lower()
+    if score >= 4.0 and "abiti decorati" not in testo:
+        return "Nucleo conservato"
+    if "letterale" in testo or "abiti decorati" in testo or "sangue" in testo:
+        return "Slittamento letterale"
+    return "Soggetto parziale"
+
+
+def classifica_tradimento_estetico(row: pd.Series) -> str:
+    if not e_completata(row):
+        return "Non completata"
+    stile = str(row["coerenza_stile_epoca"]).lower()
+    alluc = str(row["allucinazioni_aggiunte"]).lower()
+    if "vettoriale" in stile:
+        return "Vettorializzazione"
+    if "sangue" in alluc or "iperrealista" in stile:
+        return "Iperrealismo / enfasi"
+    if "abiti decorati" in alluc or "devozionale" in str(row["giudizio_sintetico"]).lower():
+        return "Normalizzazione"
+    return "Realismo illustrativo"
+
+
+def classifica_dinamica_spaziale(row: pd.Series) -> str:
+    if not e_completata(row):
+        return "Non completata"
+    spazio = str(row["inversioni_spaziali_posturali"]).lower()
+    if "nessuna inversione rilevante" in spazio:
+        return "Simmetria invariata"
+    if "inversione" in spazio or "a destra invece che a sinistra" in spazio or "da verticale a orizzontale" in spazio:
+        return "Inversione / ribaltamento"
+    return "Posa o assetto alterato"
+
+
+def sintesi_breve(row: pd.Series) -> str:
+    if not e_completata(row):
+        stato = str(row.get("stato", ""))
+        if "429" in stato:
+            return "In attesa di recupero: superata la quota giornaliera API (429)."
+        if "503" in stato:
+            return "In attesa di recupero: picco temporaneo di carico del modello (503)."
+        return "Non completata per errore API."
+
+    frasi = [f.strip() for f in str(row["giudizio_sintetico"]).split(".") if f.strip()]
+    testo = frasi[-1] if len(frasi) > 1 else frasi[0]
+    if not testo.endswith("."):
+        testo += "."
+    return testo
+
+
+def carica_e_elabora() -> pd.DataFrame:
+    df = pd.read_csv(PERCORSO_CSV) if os.path.exists(PERCORSO_CSV) else pd.read_csv(io.StringIO(CSV_FALLBACK))
+    sub = df[df["categoria"].astype(str).str.strip().str.lower() == "divergenti"].copy()
+    sub["rank"] = pd.to_numeric(sub["rank"])
+    sub["punteggio"] = pd.to_numeric(sub["punteggio_fedelta_semantica"], errors="coerce")
+    sub["completata"] = sub.apply(e_completata, axis=1)
+    sub = sub.sort_values(by=["completata", "rank"], ascending=[False, True]).reset_index(drop=True)
+
+    sub["opera_autore"] = sub["id_opera"].map(OPERE_RICONOSCIUTE_DIVERGENTI).fillna(sub["titolo"])
+    sub["tenuta_soggetto"] = sub.apply(classifica_tenuta_soggetto, axis=1)
+    sub["tradimento_estetico"] = sub.apply(classifica_tradimento_estetico, axis=1)
+    sub["dinamica_spaziale"] = sub.apply(classifica_dinamica_spaziale, axis=1)
+    sub["sintesi_semantica"] = sub.apply(sintesi_breve, axis=1)
+
+    os.makedirs(CARTELLA_OUT, exist_ok=True)
+    sub.to_csv(OUT_CSV, index=False, encoding="utf-8-sig")
+    return sub
+
+
+# ==============================================================================
+# 3. DISEGNO TABELLA COMPLETA (10 CASI PREVISTI)
+# ==============================================================================
+def disegna_tabella(df: pd.DataFrame):
+    plt.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial", "Helvetica"]
+
+    headers = [
+        "Opera",
+        "Score",
+        "Opera / Autore",
+        "Tenuta soggetto",
+        "Estetica / materia",
+        "Spazio / posa",
+        "Esito semantico",
+    ]
+
+    col_widths = [0.09, 0.08, 0.20, 0.13, 0.13, 0.14, 0.23]
+    wrap_chars = [10, 8, 23, 15, 15, 16, 28]
+
+    rows_wrapped = []
+    line_counts = []
+
+    for _, r in df.iterrows():
+        score_str = f"{r['punteggio']:.1f} / 5" if r["completata"] else "—"
+        c0 = f"{r['id_opera']}\n(#{int(r['rank'])})"
+        c1 = score_str
+        c2 = avvolgi(r["opera_autore"], wrap_chars[2])
+        c3 = avvolgi(r["tenuta_soggetto"], wrap_chars[3])
+        c4 = avvolgi(r["tradimento_estetico"], wrap_chars[4])
+        c5 = avvolgi(r["dinamica_spaziale"], wrap_chars[5])
+        c6 = avvolgi(r["sintesi_semantica"], wrap_chars[6])
+
+        riga = [c0, c1, c2, c3, c4, c5, c6]
+        rows_wrapped.append(riga)
+        max_righe = max(cel.count("\n") + 1 for cel in riga)
+        line_counts.append(max_righe)
+
+    total_lines = sum(line_counts) + 3
+    fig_h = max(8.5, 0.33 * total_lines + 2.2)
+    fig, ax = plt.subplots(figsize=(17.5, fig_h), dpi=300)
+    fig.patch.set_facecolor("white")
+    ax.axis("off")
+
+    ok_df = df[df["completata"]]
+    media = ok_df["punteggio"].mean() if not ok_df.empty else 0.0
+    n_ok = len(ok_df)
+    n_tot = len(df)
+
+    fig.suptitle(
+        f"Analisi Semantica Completa — Casi 'Divergenti' ({n_ok}/{n_tot} opere OK)",
+        fontsize=13.5, fontweight="bold", color="#0F172A", y=0.968
+    )
+    fig.text(
+        0.5, 0.94,
+        f"Media fedeltà semantica (n={n_ok} completate): {media:.2f}/5  ·  In grigio tenue in fondo i casi in attesa di recupero",
+        ha="center", fontsize=9.5, color="#475569"
+    )
+
+    x_left = 0.015
+    total_w = 0.97
+    y_top = 0.885
+    y_bottom = 0.065
+    avail_h = y_top - y_bottom
+
+    header_lines = 2
+    weights = [header_lines] + line_counts
+    total_weight = sum(weights)
+
+    col_x = []
+    acc = x_left
+    for w in col_widths:
+        col_x.append(acc)
+        acc += w * total_w
+
+    h_head = (weights[0] / total_weight) * avail_h
+    y_curr = y_top - h_head
+
+    for j, (h_text, w_frac) in enumerate(zip(headers, col_widths)):
+        rect = plt.Rectangle(
+            (col_x[j], y_curr), w_frac * total_w, h_head,
+            facecolor="#1E293B", edgecolor="#CBD5E1", linewidth=0.9
+        )
+        ax.add_patch(rect)
+        ax.text(
+            col_x[j] + 0.008, y_curr + h_head / 2, h_text,
+            va="center", ha="left", fontsize=9.0, fontweight="bold", color="white"
+        )
+
+    for i, (riga, w_lines) in enumerate(zip(rows_wrapped, line_counts)):
+        h_row = (w_lines / total_weight) * avail_h
+        y_curr -= h_row
+        is_ok_row = bool(df.iloc[i]["completata"])
+        bg_row = ("#FFFFFF" if i % 2 == 0 else "#F8FAFC") if is_ok_row else "#F1F5F9"
+
+        for j, (cel_testo, w_frac) in enumerate(zip(riga, col_widths)):
+            bg = bg_row
+            stile_txt = "normal"
+            if not is_ok_row:
+                col_txt = "#94A3B8"
+                peso_txt = "normal"
+                if j in (1, 2, 3, 4, 5):
+                    stile_txt = "italic"
+            else:
+                col_txt = "#1E293B"
+                peso_txt = "normal"
+                if j == 0:
+                    peso_txt = "bold"
+                    col_txt = "#0F172A"
+                elif j == 1:
+                    peso_txt = "bold"
+                    if df.iloc[i]["punteggio"] >= 4.0:
+                        bg = "#DCFCE7"
+                        col_txt = "#166534"
+                    else:
+                        bg = "#FFEDD5"
+                        col_txt = "#9A3412"
+                elif j == 2:
+                    peso_txt = "bold"
+                    col_txt = "#0F172A"
+                elif j in (3, 4, 5):
+                    peso_txt = "bold"
+                    col_txt = "#1D4ED8" if j == 3 else ("#7C2D12" if j == 4 else "#334155")
+
+            rect = plt.Rectangle(
+                (col_x[j], y_curr), w_frac * total_w, h_row,
+                facecolor=bg, edgecolor="#CBD5E1", linewidth=0.8
+            )
+            ax.add_patch(rect)
+            ax.text(
+                col_x[j] + 0.008, y_curr + h_row / 2, cel_testo,
+                va="center", ha="left", fontsize=8.6, fontweight=peso_txt,
+                fontstyle=stile_txt, color=col_txt, linespacing=1.22
+            )
+
+    fig.text(
+        0.015, 0.018,
+        "Fonte: Audit iconografico Fase 4B (categoria Divergenti, 10 casi previsti). Salvato anche in Analisi_Semantica_Divergenti_Completa.csv.",
+        fontsize=8.5, color="#64748B"
+    )
+
+    fig.savefig(OUT_PNG, dpi=300, bbox_inches="tight")
+    fig.savefig(OUT_PDF, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Salvato in:\n  - {OUT_PNG}\n  - {OUT_PDF}\n  - {OUT_CSV}")
+
+
+if __name__ == "__main__":
+    df_out = carica_e_elabora()
+    disegna_tabella(df_out)

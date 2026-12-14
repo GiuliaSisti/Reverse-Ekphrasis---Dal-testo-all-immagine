@@ -1,0 +1,41 @@
+﻿parola,frequenza_totale,n_opere_presente,opere,potenziale_termine_blocco
+figura,26,5,"13, 30, 39, 49, 78",no
+autore,21,4,"13, 30, 39, 49",no
+venere,15,3,"13, 30, 39",SI
+dell,15,5,"13, 30, 39, 49, 78",no
+ritratta,14,1,78,no
+distesa,10,3,"13, 39, 49",SI
+dea,10,2,"13, 30",SI
+artista,9,3,"13, 49, 78",no
+volto,8,2,"30, 39",no
+donna,7,3,"13, 49, 78",no
+bellezza,7,3,"13, 30, 78",no
+ritratto,7,3,"13, 30, 39",no
+due,7,4,"13, 39, 49, 78",no
+modo,6,4,"13, 30, 39, 78",no
+femminile,6,3,"30, 49, 78",no
+diego,6,1,78,no
+principale,5,5,"13, 30, 39, 49, 78",no
+elementi,5,4,"13, 30, 39, 78",no
+ciò,5,3,"13, 30, 78",no
+solo,5,4,"13, 30, 49, 78",no
+all,5,5,"13, 30, 39, 49, 78",no
+lascia,5,3,"13, 49, 78",no
+osservatore,5,3,"13, 30, 39",no
+specchio,5,1,30,no
+godoy,5,1,39,no
+sarebbe,5,2,"39, 49",no
+simbolo,4,2,"13, 49",no
+amore,4,3,"13, 30, 78",no
+grande,4,3,"13, 49, 78",no
+amante,4,3,"13, 39, 78",no
+modella,4,2,"13, 39",no
+infatti,4,2,"13, 78",no
+fatto,4,3,"13, 30, 39",no
+stesso,4,3,"13, 39, 78",no
+nuda,4,3,"13, 39, 49",SI
+cupido,4,1,30,no
+corpo,4,3,"30, 39, 49",SI
+fosse,4,1,39,no
+quest,4,2,"39, 78",no
+marito,4,1,78,no

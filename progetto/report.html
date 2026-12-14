@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analisi Computazionale e Multimodale della Pittura: Pipeline in 20 Fasi</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #222222;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      background-color: #ffffff;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 2px solid #222222;
+      padding-bottom: 0.4rem;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin-top: 2rem;
+      margin-bottom: 0.8rem;
+      color: #111111;
+    }
+    h3 {
+      font-size: 1.1rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    p.intro {
+      font-size: 1.05rem;
+      color: #333333;
+      margin-bottom: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid #cccccc;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f4f4f4;
+      font-weight: bold;
+    }
+    figure {
+      margin: 0 0 2rem 0;
+      padding: 10px;
+      border: 1px solid #e0e0e0;
+      background-color: #fafafa;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    figcaption {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #444444;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Analisi Computazionale e Multimodale della Pittura: Pipeline in 20 Fasi</h1>
+    <p class="intro">Questo report sintetizza i risultati della ricerca sperimentale dedicata alla capacità dei modelli multimodali (CLIP e Vision LLM) di interpretare opere d&#x27;arte a partire da schede enciclopediche anonimizzate (prive di titolo e autore). Il percorso si articola in 20 script sequenziali: una prima fase pilota su 15 dipinti e un&#x27;estensione su 100 opere acquisite tramite API di Wikipedia, combinando analisi lessicale (TF-IDF), metriche ottiche sui pixel (RGB, luminanza, filtro di Sobel) e valutazione critica delle allucinazioni visive e dei filtri di sicurezza.</p>
+  </header>
+
+  <main>
+    <section id="numeri">
+      <h2>Numeri</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Fase / Dimensione</th>
+            <th>Valore</th>
+            <th>Dettaglio metodologico</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><strong>Campione pilota iniziale (Fasi 1–2, 6–8)</strong></td>
+          <td>15 opere</td>
+          <td>Test locale su corpus personale: profilazione RGB, luminanza e similarità CLIP.</td>
+        </tr>
+        <tr>
+          <td><strong>Corpus esteso via API Wikipedia (Fasi 3–5)</strong></td>
+          <td>100 opere</td>
+          <td>Copertura completa 100/100 dopo recupero voci mancanti e disambiguazioni.</td>
+        </tr>
+        <tr>
+          <td><strong>Struttura analitica delle schede (Fase 3, 10)</strong></td>
+          <td>4 campi fissi</td>
+          <td>Soggetto/Iconografia, Stile/Tecnica, Contesto Storico, Composizione/Colore.</td>
+        </tr>
+        <tr>
+          <td><strong>Aree tematiche storico-artistiche (Fase 11)</strong></td>
+          <td>7 aree semantiche</td>
+          <td>Mappatura lessicale (luce/colore, tecnica, spazio, iconografia, gesti, mito, emozioni).</td>
+        </tr>
+        <tr>
+          <td><strong>Opere analizzate al buio dal Vision LLM (Fase 13)</strong></td>
+          <td>95 opere (95%)</td>
+          <td>Descrizioni generate dalla sola immagine senza metadati e confrontate con Wikipedia.</td>
+        </tr>
+        <tr>
+          <td><strong>Opere bloccate dai filtri safety (Fase 14)</strong></td>
+          <td>5 opere (5%)</td>
+          <td>Capolavori con nudità artistica bloccati automaticamente dai guardrail API.</td>
+        </tr>
+        <tr>
+          <td><strong>Tassonomia finale delle criticità (Fasi 18, 20)</strong></td>
+          <td>7 categorie</td>
+          <td>Classificazione sistematica di errori iconografici, normalizzazioni e allucinazioni.</td>
+        </tr>
+        </tbody>
+      </table>
+
+    </section>
+
+    <section id="grafici">
+      <h2>Grafici</h2>
+    <figure>
+      <img src="fase2_lunghezza_voci.png" alt="Fase 2 (pipeline_15_opere.py) – Lunghezza delle voci Wikipedia sul campione pilota di 15 opere: evidenzia la forte asimmetria tra capolavori celebri e opere minori.">
+      <figcaption>Fase 2 (pipeline_15_opere.py) – Lunghezza delle voci Wikipedia sul campione pilota di 15 opere: evidenzia la forte asimmetria tra capolavori celebri e opere minori.</figcaption>
+    </figure>
+    <figure>
+      <img src="fase2_profilo_rgb.png" alt="Fase 2 (pipeline_15_opere.py) – Profilo cromatico medio RGB e luminanza percepita dei 15 dipinti, a conferma della varietà tra tenebrismo e pittura luminosa.">
+      <figcaption>Fase 2 (pipeline_15_opere.py) – Profilo cromatico medio RGB e luminanza percepita dei 15 dipinti, a conferma della varietà tra tenebrismo e pittura luminosa.</figcaption>
+    </figure>
+    <figure>
+      <img src="fase6_clip_heatmap.png" alt="Fase 6 (clip_multimodale_15.py) – Heatmap della similarità coseno CLIP (15 opere × 4 campi): forte allineamento su Soggetto e Colore, calo netto sul Contesto Storico.">
+      <figcaption>Fase 6 (clip_multimodale_15.py) – Heatmap della similarità coseno CLIP (15 opere × 4 campi): forte allineamento su Soggetto e Colore, calo netto sul Contesto Storico.</figcaption>
+    </figure>
+    <figure>
+      <img src="fase8_correlazioni_15.png" alt="Fase 8 (correlazioni_15_opere.py) – Matrice di correlazione e scatter plot pilota: assenza di bias tra luminosità/saturazione fisica e punteggio CLIP.">
+      <figcaption>Fase 8 (correlazioni_15_opere.py) – Matrice di correlazione e scatter plot pilota: assenza di bias tra luminosità/saturazione fisica e punteggio CLIP.</figcaption>
+    </figure>
+    <figure>
+      <img src="fase10_tfidf_top_termini.png" alt="Fase 10 (fase1_tfidf_analisi.py) – Top termini TF-IDF per ciascuno dei 4 campi sulle 100 opere e matrice di bassa sovrapposizione lessicale.">
+      <figcaption>Fase 10 (fase1_tfidf_analisi.py) – Top termini TF-IDF per ciascuno dei 4 campi sulle 100 opere e matrice di bassa sovrapposizione lessicale.</figcaption>
+    </figure>
+    <figure>
+      <img src="fase11_heatmap_campi_semantici.png" alt="Fase 11 (fase2_campi_semantici.py) – Heatmap 4 campi × 7 aree semantiche: verifica la coerenza concettuale delle schede storico-artistiche.">
+      <figcaption>Fase 11 (fase2_campi_semantici.py) – Heatmap 4 campi × 7 aree semantiche: verifica la coerenza concettuale delle schede storico-artistiche.</figcaption>
+    </figure>
+    <figure>
+      <img src="fase12_metriche_visive_100.png" alt="Fase 12 (fase3_metriche_visive.py) – Distribuzione dei canali RGB, luminanza media e indice dei contorni (filtro di Sobel) su tutte le 100 immagini.">
+      <figcaption>Fase 12 (fase3_metriche_visive.py) – Distribuzione dei canali RGB, luminanza media e indice dei contorni (filtro di Sobel) su tutte le 100 immagini.</figcaption>
+    </figure>
+    <figure>
+      <img src="fase13_boxplot_fedelta.png" alt="Fase 13 (fase4_analisi_multimodale.py) – Boxplot della fedeltà semantica nella lettura &#x27;cieca&#x27; Vision LLM (95 opere): alta resa formale, criticità su iconografia e contesto.">
+      <figcaption>Fase 13 (fase4_analisi_multimodale.py) – Boxplot della fedeltà semantica nella lettura &#x27;cieca&#x27; Vision LLM (95 opere): alta resa formale, criticità su iconografia e contesto.</figcaption>
+    </figure>
+    <figure>
+      <img src="fase15_correlazioni_95.png" alt="Fase 15 (fase5_correlazioni.py) – Incrocio tra metriche fisiche dei pixel (luminanza, Sobel) e fedeltà semantica sulle 95 opere: gli errori non dipendono dalla qualità visiva.">
+      <figcaption>Fase 15 (fase5_correlazioni.py) – Incrocio tra metriche fisiche dei pixel (luminanza, Sobel) e fedeltà semantica sulle 95 opere: gli errori non dipendono dalla qualità visiva.</figcaption>
+    </figure>
+    <figure>
+      <img src="fase17_integrazione_campi.png" alt="Fase 17 (fase5_integrazione.py) – Confronto tra similarità lessicale TF-IDF e aderenza semantica Vision LLM nei 4 campi analitici.">
+      <figcaption>Fase 17 (fase5_integrazione.py) – Confronto tra similarità lessicale TF-IDF e aderenza semantica Vision LLM nei 4 campi analitici.</figcaption>
+    </figure>
+    <figure>
+      <img src="fase19_riepilogo_globale.png" alt="Fase 19 (fase7_riepilogo_finale.py) – Pannello statistico riassuntivo delle distribuzioni globali e della ripartizione del corpus (95 elaborate vs 5 bloccate).">
+      <figcaption>Fase 19 (fase7_riepilogo_finale.py) – Pannello statistico riassuntivo delle distribuzioni globali e della ripartizione del corpus (95 elaborate vs 5 bloccate).</figcaption>
+    </figure>
+    <figure>
+      <img src="fase20_statistica_falle.png" alt="Fase 20 (fase7b_statistica_falle.py) – Incidenza percentuale delle 7 categorie di errore e allucinazione rilevate sull&#x27;intero corpus.">
+      <figcaption>Fase 20 (fase7b_statistica_falle.py) – Incidenza percentuale delle 7 categorie di errore e allucinazione rilevate sull&#x27;intero corpus.</figcaption>
+    </figure>
+    </section>
+  </main>
+
+</body>
+</html>
