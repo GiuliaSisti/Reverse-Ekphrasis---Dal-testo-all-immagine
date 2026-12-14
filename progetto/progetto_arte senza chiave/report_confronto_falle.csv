@@ -1,0 +1,14 @@
+Nome_File,Differenza_Pixel_Media,Differenza_Luminosita,Correlazione_Colori,Stato_Fallimento
+1.jpg,46.99,10.68,0.5943,Scostamento moderato
+10.jpeg,71.52,8.71,0.6237,Scostamento moderato
+11.jpg,56.95,29.83,0.5646,Scostamento moderato
+12.jpg,32.29,17.97,0.9799,Scostamento moderato
+14.jpeg,73.71,47.3,-0.058,Alto scostamento (Falla strutturale/cromatica)
+15.jpeg,42.07,28.77,0.3985,Alto scostamento (Falla strutturale/cromatica)
+2.jpg,61.35,34.4,0.1265,Alto scostamento (Falla strutturale/cromatica)
+3.jpg,88.82,56.85,0.1023,Alto scostamento (Falla strutturale/cromatica)
+4.jpg,58.39,45.53,0.6024,Scostamento moderato
+5.jpg,34.23,25.21,0.9632,Scostamento moderato
+6.jpg,51.56,27.11,-0.0354,Alto scostamento (Falla strutturale/cromatica)
+8.jpg,29.43,8.56,0.8316,Scostamento moderato
+9.jpeg,68.89,8.44,0.677,Scostamento moderato

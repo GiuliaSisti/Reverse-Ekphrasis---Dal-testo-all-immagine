@@ -1,0 +1,7 @@
+
+__MACOSX/
+.DS_Store
+.env
+*.env
+.venv/
+~$*
